@@ -1,0 +1,4 @@
+- name: Add SSH public key
+  authorized_key:
+    user: ubuntu
+    key: "{{ lookup('file', '/home/pc/Downloads/mykey.pub') }}"

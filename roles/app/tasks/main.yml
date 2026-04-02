@@ -1,0 +1,16 @@
+- name: Create web directory
+  file:
+    path: /var/www/html
+    state: directory
+
+- name: Copy tar file
+  copy:
+    src: website.tar.gz
+    dest: /var/www/html/
+
+- name: Extract tar file
+  unarchive:
+    src: /var/www/html/website.tar.gz
+    dest: /var/www/html/
+    remote_src: yes
+    
